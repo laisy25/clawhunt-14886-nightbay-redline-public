@@ -1,0 +1,216 @@
+{
+  "schema": "nightbay-redline.agent-playtest.rubric/1.0",
+  "task": "NIGHTBAY REDLINE (Unity 2021.3.33f1, 2D top-down racing)",
+  "applies_to": "reference/ in Unity 2021.3.33f1, Windows 10/11 x64, 1280x720 and 1920x1080",
+  "agent_must_not_use": [
+    "Unity Editor menus to change race state during the scored run",
+    "any cheat, memory edit, source modification or script injection",
+    "calling internal test hooks from the running game"
+  ],
+  "scoring": {
+    "items": 15,
+    "points_per_item": [0, 1, 2],
+    "raw_total_max": 30,
+    "normalized_total_max": 15,
+    "normalization": "normalized_total = raw_total / 2",
+    "score_2": "fully meets the criterion on the first or a clean retry, with evidence",
+    "score_1": "partly meets the criterion, or meets it only with a documented workaround or a minor visible defect",
+    "score_0": "does not meet the criterion, cannot reproduce it, or has no usable evidence",
+    "pass_threshold": "every P0 item scores at least 1 (no P0 item may be 0) AND normalized_total >= 12 out of 15 (raw_total >= 24)",
+    "p0_rule": "P0 全过 means all 10 P0 items must be >=1; a single P0=0 fails the run regardless of total",
+    "retries": "A maximum of two full attempts is allowed for the scored run; the best complete attempt is scored, and the other attempt is reported"
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Complete 3 valid laps and finish in the top two (position 1 or 2)."
+    },
+    {
+      "id": "G2",
+      "text": "Use nitro at least once while moving forward (Shift; a visibly draining NITRO bar and a speed increase)."
+    },
+    {
+      "id": "G3",
+      "text": "Hit the wall at most 3 times during the scored run (HUD does not have to show a counter; count visible impacts)."
+    }
+  ],
+  "required_records": [
+    "run_id (unique per attempt, e.g. NB-AGENT-<UTC>)",
+    "build identity: Unity version 2021.3.33f1, git commit of the reference repository, platform Windows x64",
+    "seed: 0 / no RNG (the core is deterministic; state this explicitly)",
+    "display resolution (1280x720 and 1920x1080 if both were tested)",
+    "wall-clock duration and in-game race duration",
+    "screenshots and/or a screen recording covering menu, countdown, race, nitro, finish/results",
+    "state log: HUD values at about 1 Hz plus event notes (lap, finish, wall hit, nitro start/stop); a hand-written or transcribed log is acceptable",
+    "Unity Console log for the run",
+    "agent type (LLM agent / scripted agent / human) and whether any part was human-assisted; never describe a scripted or AI run as a human playtest",
+    "all failures, retries, and any rubric item scored 0 or 1 with a reason"
+  ],
+  "items": [
+    {
+      "id": "P01",
+      "priority": "P0",
+      "title": "Boot to menu",
+      "criterion": "Press Play in Main.unity with Unity 2021.3.33f1: the game boots to the NIGHTBAY REDLINE menu with the title, 3 LAPS / 4 CARS / 18 CHECKPOINTS line, and the complete keyboard help. No blocking error dialog and no Console error.",
+      "score_2": "Menu appears within 5 s with all listed text legible and Console error count 0.",
+      "score_1": "Menu appears but a listed text is clipped/missing, or a non-blocking error appears.",
+      "score_0": "No menu, blank screen, stuck loading, or a blocking error."
+    },
+    {
+      "id": "P02",
+      "priority": "P0",
+      "title": "Countdown and start",
+      "criterion": "Enter (or Space) starts a 3-2-1 countdown followed by GO; cars do not move or accept driving input during the countdown.",
+      "score_2": "3, 2, 1, GO appear at roughly 1 s intervals and all four cars stay still until GO.",
+      "score_1": "Countdown starts but timings are visibly off, or a car creeps during it.",
+      "score_0": "No countdown, cars move during it, or the race never starts."
+    },
+    {
+      "id": "P03",
+      "priority": "P0",
+      "title": "Throttle, brake and reverse",
+      "criterion": "W accelerates, S brakes and then reverses, and releasing both lets the car coast down. SPEED reflects the change.",
+      "score_2": "All three behaviours are clearly reproducible with the HUD speed responding.",
+      "score_1": "Two of the three behaviours work, or one is clearly weak but usable.",
+      "score_0": "Throttle, brake or reverse is missing, stuck, or inverted."
+    },
+    {
+      "id": "P04",
+      "priority": "P0",
+      "title": "Steering and off-track handling",
+      "criterion": "A/D (or arrow keys) steer at speed; the car stays within the circuit; leaving the road onto the grass visibly slows it; the camera follows the player and does not show undefined space/NaN.",
+      "score_2": "Steering is responsive, off-road slows the car, and the camera stays on the player within the world bounds.",
+      "score_1": "Controls work but off-road penalty is weak, or the camera has a minor glitch.",
+      "score_0": "No steering, camera lost, or the car leaves the world/is uncontrollable."
+    },
+    {
+      "id": "P05",
+      "priority": "P0",
+      "title": "Drift with the handbrake",
+      "criterion": "At medium/high speed, holding Space and steering produces a visible slide (car heading differs from travel direction) and is recoverable; the NITRO bar starts to charge while drifting.",
+      "score_2": "A clear drift is produced and recovered, and the NITRO bar increases without a fresh nitro use.",
+      "score_1": "A slide is visible but hard to recover, or the bar only sometimes charges.",
+      "score_0": "No slide, an unrecoverable spin every time, or no nitro charge from drift."
+    },
+    {
+      "id": "P06",
+      "priority": "P0",
+      "title": "Nitro",
+      "criterion": "Hold Shift while moving forward: the NITRO bar drains, speed rises above the normal cap (about 260), and the effect stops when the bar is empty.",
+      "score_2": "Drain, speed boost and empty-tank cutoff are all clearly observed; the bar does not go below 0.",
+      "score_1": "Nitro works but one of drain/boost/cutoff is weak or unclear.",
+      "score_0": "No effect, speed does not change, or the bar becomes invalid/negative."
+    },
+    {
+      "id": "P07",
+      "priority": "P0",
+      "title": "Checkpoints and valid laps",
+      "criterion": "CP increments in order from 0/18 to 18/18; crossing the finish line after CP 18 increments LAP and records the lap time. Missing a gate, driving backwards, or crossing off the road does not count a lap.",
+      "score_2": "A clean lap counts, and at least one deliberate missed/off-road/backward case is observed not to count.",
+      "score_1": "Normal laps count but an invalid case is ambiguous or not tested.",
+      "score_0": "Laps count without checkpoints, or valid laps never count."
+    },
+    {
+      "id": "P08",
+      "priority": "P0",
+      "title": "Wall and car collisions",
+      "criterion": "The player cannot pass through the outer wall or another car; wall hits slow/bounce the player, car-to-car contact separates the cars, and the collision is audible/visible.",
+      "score_2": "Both wall and car collisions are observed with no tunnelling and sensible speed loss.",
+      "score_1": "One collision type works and the other is weak, or minor overlap occurs briefly.",
+      "score_0": "The car passes through walls/cars, or collisions are not detected."
+    },
+    {
+      "id": "P09",
+      "priority": "P0",
+      "title": "Pause and restart",
+      "criterion": "P/Esc pauses and the lap/total timers freeze; P/Esc resumes. R restarts the race at the countdown with timers reset and cars back on the grid.",
+      "score_2": "Pause freezes all timing/positions, resume continues, and R produces a clean restart.",
+      "score_1": "Pause works or restart works, but not both, or a timer drift is visible.",
+      "score_0": "Timers keep running while paused, or R does not restart/reset."
+    },
+    {
+      "id": "P10",
+      "priority": "P0",
+      "title": "Finish and results",
+      "criterion": "After 3 laps the game shows RACE COMPLETE with the player's position, total time and best lap, plus a four-row standings table; unfinished AI show lap/checkpoint progress rather than a fake finish time; Enter returns to the menu.",
+      "score_2": "All result information is present and consistent with the HUD, and Enter returns to the menu.",
+      "score_1": "Results appear but one field/row is missing or the table is partly unreadable.",
+      "score_0": "No results screen, wrong/NaN times, or the game is stuck after finishing."
+    },
+    {
+      "id": "P11",
+      "priority": "P1",
+      "title": "AI cars race without teleporting",
+      "criterion": "The three AI cars visibly follow the circuit, slow for corners and avoid the player; they do not teleport. In a separate observation run in which the player does not finish (for example, park off the racing line at the start and wait), at least two AI cars complete 3 laps without teleporting.",
+      "score_2": "In the observation run all three AI cars complete 3 laps, corner visibly, and no teleport or wall-stuck behaviour is seen.",
+      "score_1": "Three AI cars race but one is clearly weak/stuck, or only two finish 3 laps.",
+      "score_0": "AI cars are stationary, teleport, or never complete a lap."
+    },
+    {
+      "id": "P12",
+      "priority": "P1",
+      "title": "HUD and menu legibility at both resolutions",
+      "criterion": "At 1280x720 and 1920x1080 the HUD shows LAP, POS, CP, current lap time, SPEED, NITRO, TOTAL, BEST and WRONG WAY/OFF TRACK; no text is clipped or overlaps another field; the menu and result table remain readable.",
+      "score_2": "All fields are readable at both resolutions with no clipping/overlap.",
+      "score_1": "All fields exist but one resolution has clipping or crowding.",
+      "score_0": "A required HUD field is missing or unreadable at a supported resolution."
+    },
+    {
+      "id": "P13",
+      "priority": "P1",
+      "title": "Audio and mute",
+      "criterion": "A synthesized engine sound changes with speed, a short collision sound plays on a wall/car hit, and M mutes/unmutes. Missing audio hardware must not crash the game.",
+      "score_2": "Engine pitch/volume, collision sound and mute all work.",
+      "score_1": "Engine or collision audio works, but mute or one effect is missing.",
+      "score_0": "No audio at all, or audio causes errors/crashes."
+    },
+    {
+      "id": "P14",
+      "priority": "P1",
+      "title": "Fixed-step determinism in the Unity build",
+      "criterion": "The simulation is advanced only by the fixed 1/60 s core step, not by frame time. Two F2 demo-autopilot races started from the menu produce the same finishing time (within 0.10 s), and the HUD timers are not frame-rate dependent.",
+      "score_2": "Two demo races finish within 0.10 s of each other and no frame-rate-dependent timer behavior is observed.",
+      "score_1": "The two results are close but differ by more than 0.10 s, with no obvious input-timing cause.",
+      "score_0": "Finish times vary wildly with frame rate/run, or physics visibly scales with FPS."
+    },
+    {
+      "id": "P15",
+      "priority": "P1",
+      "title": "Full-cycle stability",
+      "criterion": "Menu -> race -> results -> menu can be repeated at least 3 times in the same Unity Play session without restarting the Editor; no state gets stuck in countdown/paused/finished, no Console errors accumulate.",
+      "score_2": "Three full cycles complete cleanly with zero Console errors.",
+      "score_1": "Three cycles complete but one non-blocking error or a minor stuck/visual state occurs.",
+      "score_0": "A cycle gets stuck, crashes, or produces Console errors on each repeat."
+    }
+  ],
+  "report_template": {
+    "run_id": "",
+    "agent_type": "",
+    "unity_version": "2021.3.33f1",
+    "git_commit": "",
+    "seed": "0 / no RNG",
+    "resolution": "",
+    "wall_clock_seconds": null,
+    "race_seconds": null,
+    "result": {
+      "position": null,
+      "laps": null,
+      "best_lap": null,
+      "nitro_used": null,
+      "wall_hits": null
+    },
+    "records": [],
+    "items": [],
+    "raw_total": null,
+    "normalized_total": null,
+    "p0_all_passed": null,
+    "pass": null,
+    "notes": ""
+  },
+  "notes": [
+    "This rubric is for an agent (or human) playing the Unity reference build. It is not the headless Core test suite.",
+    "The delivered evidence/agent-playtest.* files are a headless AI-script replay through RaceSim.PlayerInput, not a Unity UI playtest. They must not be reported as human playtest results.",
+    "One wall hit = one visible collision with the outer wall; scraping along the wall should be reported honestly. If the HUD has no hit counter, review the recording.",
+    "Rubric scores must cite evidence (timestamp in the recording, screenshot name, or HUD value); a score without evidence is capped at 1."
+  ]
+}

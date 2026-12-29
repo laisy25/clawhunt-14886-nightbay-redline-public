@@ -1,0 +1,25 @@
+NIGHTBAY REDLINE v1.0.1 - delivery environment snapshot (1.0.0 + 1.0.1 fixes)
+Captured: 2026-12-29 (Asia/Shanghai)
+OS: Microsoft Windows 11 Home (Chinese) 10.0.26300, x64
+PowerShell: 5.1.26100.10248
+.NET Framework: 4.8.1 (Release 534296); mscorlib 4.8.10011.0
+C# compiler: 14.8.10001.0 (C# 5), from C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+Git: 2.56.1.windows.1
+GitHub CLI: 2.100.0
+Node.js (dev preview tool only; not a runtime dependency): v24.14.0
+Unity Editor: NOT INSTALLED
+Unity Hub: NOT INSTALLED
+Unity license: NONE (not installed / not used)
+Unity reference assemblies used for static compile only: UnityEngine.Modules 2021.3.33, net45, 66 UnityEngine*.dll (not distributed)
+Unity reference revision for 2021.3.33f1: ee5a2aa03ab2
+
+RESULTS IN THIS ENVIRONMENT
+- core-tests: 165/165 passed, 0 failed, exit 0, ~132 ms
+- starter self-check: 4/18 passed, 14 failed, exit 1 (expected)
+- reference-core self-check: 18/18 passed, exit 0
+- Unity API static compile (reference): exit 0
+- Unity API static compile (starter): exit 0
+- headless AI-script agent replay: PASS, 3 laps, 2nd place, 48.533 s
+- Unity Play / build / in-game screenshots: NOT EXECUTED
+
+Note: paths in generated evidence logs are project-relative; no local machine paths are intentionally stored.

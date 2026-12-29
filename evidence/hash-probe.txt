@@ -1,0 +1,13 @@
+demo_hash=9171892793124611062
+ai_hash=4737315451235181171
+trace600_hash=7939640260881850227
+trace300_hash=15603763380200103919
+demo_state=Finished ticks=2912
+demo car YOU pos=2 lap=3 gates=0 finished=True place=2 finish=48.53 best=15.72 last=15.72 nitroUsed=168.67
+demo car ACE pos=1 lap=3 gates=0 finished=True place=1 finish=48.17 best=15.72 last=15.72 nitroUsed=162.80
+demo car PRO pos=3 lap=2 gates=16 finished=False place=0 finish=0.00 best=16.47 last=16.47 nitroUsed=144.83
+demo car ROOKIE pos=4 lap=2 gates=12 finished=False place=0 finish=0.00 best=17.75 last=17.75 nitroUsed=0.00
+ai car YOU pos=4 lap=0 finished=False place=0 finish=0.00 best=0.00
+ai car ACE pos=1 lap=3 finished=True place=1 finish=48.17 best=15.72
+ai car PRO pos=2 lap=3 finished=True place=2 finish=50.50 best=16.45
+ai car ROOKIE pos=3 lap=3 finished=True place=3 finish=54.35 best=17.75

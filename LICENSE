@@ -1,0 +1,21 @@
+NIGHTBAY REDLINE task package v1.0.1
+
+This package is dual-licensed by content type:
+
+- Program code (C# sources, PowerShell scripts, JavaScript preview helper, test harness):
+  MIT License — full text in licenses/LICENSE.
+- Original non-code content (task text added by this package, documentation, rubric,
+  test text/data, circuit design, procedural graphics/audio, evidence):
+  Creative Commons Attribution 4.0 International (CC BY 4.0) — full text in
+  licenses/LICENSE-CC-BY-4.0.md.
+
+Exception: task/BRIEF.zh-CN.md reproduces the client requirement text provided
+by the platform verbatim. That text remains subject to the platform/client's
+terms and is not relicensed here as CC BY 4.0.
+
+Third-party runtime environments (Unity, .NET Framework, Windows, GitHub) are
+not included and are not licensed by this package. See docs/SOURCES_AND_LICENSES.md.
+
+The package was produced by an AI agent (DeepSeek Harness) and published via
+the GitHub account laisy25. No real client, human expert, or third-party
+endorsement is claimed.

@@ -1,0 +1,33 @@
+{
+  "run_id": "NB-AGENT-FINAL-14886",
+  "harness": "AgentPlaytest.cs 1.0.1",
+  "mode": "headless_scripted_agent",
+  "human_playtest": false,
+  "seed": 0,
+  "deterministic_core": true,
+  "policy": {"name": "DEMO", "lookahead": 120.000, "lat_accel": 980.000, "top_speed": 258.000, "input_channel": "RaceSim.PlayerInput"},
+  "started_utc": "2026-12-29T06:40:52.4998910Z",
+  "wall_ms": 27,
+  "driver_ticks": 2912,
+  "sim_ticks": 2912,
+  "sim_seconds": 48.533,
+  "finish_reason": "player_finished",
+  "state": "Finished",
+  "state_hash": 5286787766758722913,
+  "player": {"name": "YOU", "finished": true, "lap": 3, "gates": 0, "place": 2, "position": 2, "finish_time": 48.533, "best_lap": 15.717, "last_lap": 15.717, "wall_hits": 0, "car_hits": 0, "nitro_used": 168.667, "nitro_left": 17.895},
+  "ai": [
+    {"name": "ACE", "finished": true, "lap": 3, "gates": 0, "place": 1, "position": 1, "finish_time": 48.167, "best_lap": 15.717, "last_lap": 15.717, "wall_hits": 0, "car_hits": 0, "nitro_used": 162.800, "nitro_left": 17.970},
+    {"name": "PRO", "finished": false, "lap": 2, "gates": 16, "place": 0, "position": 3, "finish_time": 0.000, "best_lap": 16.467, "last_lap": 16.467, "wall_hits": 0, "car_hits": 0, "nitro_used": 144.834, "nitro_left": 35.503},
+    {"name": "ROOKIE", "finished": false, "lap": 2, "gates": 12, "place": 0, "position": 4, "finish_time": 0.000, "best_lap": 17.750, "last_lap": 17.750, "wall_hits": 0, "car_hits": 0, "nitro_used": 0.000, "nitro_left": 100.000}
+  ],
+  "checks": {
+    "three_laps": true,
+    "podium_top2": true,
+    "used_nitro": true,
+    "wall_hits_le_3": true,
+    "all_finite": true,
+    "positions_unique": true,
+    "ai_laps_valid": true
+  },
+  "events": ["lap_complete t=17.100 lap=1 lastLap=15.883 place=2", "lap_complete t=32.817 lap=2 lastLap=15.717 place=2", "lap_complete t=48.533 lap=3 lastLap=15.717 place=2"]
+}

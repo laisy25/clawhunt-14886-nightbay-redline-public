@@ -1,0 +1,496 @@
+[PASS] G01-01 Vec2 add
+       expected: true
+       actual:   true
+[PASS] G01-02 Vec2 dot
+       expected: 11.000 +/- 0.000
+       actual:   11.000
+[PASS] G01-03 Vec2 cross
+       expected: 1.000 +/- 0.000
+       actual:   1.000
+[PASS] G01-04 Vec2 normalized length
+       expected: 1.000 +/- 0.000
+       actual:   1.000
+[PASS] G01-05 WrapAngle 7pi/4
+       expected: -0.785 +/- 0.000
+       actual:   -0.785
+[PASS] G01-06 MoveTowards partial
+       expected: 0.250 +/- 0.000
+       actual:   0.250
+[PASS] G01-07 MoveTowards clamp at target
+       expected: 1.000 +/- 0.000
+       actual:   1.000
+[PASS] G01-08 FromAngle pi/2 is up
+       expected: true
+       actual:   true
+[PASS] G02-01 Track sample count
+       expected: 600
+       actual:   600
+[PASS] G02-02 Track length
+       expected: 3600.000..4000.000
+       actual:   3776.839
+[PASS] G02-03 Sample spacing
+       expected: 6.295 +/- 0.001
+       actual:   6.295
+[PASS] G02-04 PointAt(L) wraps to PointAt(0)
+       expected: true
+       actual:   true
+[PASS] G02-05 Start point x
+       expected: 650.000..760.000
+       actual:   706.667
+[PASS] G02-06 Start point y
+       expected: 170.000..210.000
+       actual:   193.333
+[PASS] G02-07 Start tangent points east
+       expected: true
+       actual:   true
+[PASS] G02-08 Track fits inside world bounds
+       expected: true
+       actual:   true
+[PASS] G02-09 Max curvature (1/world units)
+       expected: 0.010..0.018
+       actual:   0.014
+[PASS] G02-10 Min non-adjacent sample distance
+       expected: >= 200.000
+       actual:   213.898
+[PASS] G02-11 Nearest at a centreline sample
+       expected: true
+       actual:   true
+[PASS] G02-12 Nearest 20 units right returns lateral 20
+       expected: 19.000..21.000
+       actual:   20.000
+[PASS] G02-13 Gate 0 s
+       expected: 198.781 +/- 0.010
+       actual:   198.781
+[PASS] G02-14 Gate 17 s
+       expected: 3578.058 +/- 0.010
+       actual:   3578.058
+[PASS] G02-15 Gate 18 is start/finish
+       expected: 0.000 +/- 0.000
+       actual:   0.000
+[PASS] G03-01 60 ticks full throttle from rest
+       expected: >= 80.000
+       actual:   155.320
+[PASS] G03-02 180 ticks full throttle
+       expected: >= 200.000
+       actual:   260.000
+[PASS] G03-03 Normal top speed is capped
+       expected: <= 260.500
+       actual:   260.000
+[PASS] G03-04 Coasting from 200 for 1 second
+       expected: 120.000..195.000
+       actual:   166.067
+[PASS] G03-05 Braking from 200 for 0.5 second
+       expected: < 90.000
+       actual:   23.511
+[PASS] G03-06 Reverse from rest
+       expected: < -30.000
+       actual:   -77.844
+[PASS] G03-07 Reverse speed is capped
+       expected: >= -78.100
+       actual:   -77.844
+[PASS] G03-08 Input is clamped
+       expected: true
+       actual:   true
+[PASS] G03-09 No input at rest stays at rest
+       expected: < 0.500
+       actual:   0.000
+[PASS] G03-10 Throttle brakes reverse then accelerates forward
+       expected: > 0.000
+       actual:   133.194
+[PASS] G04-01 Steer +1 turns right (negative yaw)
+       expected: < -0.100
+       actual:   -0.480
+[PASS] G04-02 Steer -1 turns left (positive yaw)
+       expected: > 0.100
+       actual:   0.480
+[PASS] G04-03 Low speed yaw is greater than high speed yaw
+       expected: > 0.360
+       actual:   0.480
+[PASS] G04-04 Steering input is smoothed on the first tick
+       expected: 0.050..0.200
+       actual:   0.100
+[PASS] G04-05 Steering reaches full lock
+       expected: 1.000 +/- 0.001
+       actual:   1.000
+[PASS] G04-06 No yaw at rest
+       expected: 0.000 +/- 0.000
+       actual:   0.000
+[PASS] G04-07 Steering while reversing flips yaw sign
+       expected: > 0.050
+       actual:   0.343
+[PASS] G04-08 Heading stays wrapped in [-pi,pi]
+       expected: true
+       actual:   true
+[PASS] G04-09 Straight coasting has negligible lateral speed
+       expected: true
+       actual:   true
+[PASS] G05-01 Handbrake turn builds lateral slip
+       expected: >= 20.000
+       actual:   68.673
+[PASS] G05-02 Handbrake builds more slip than normal steering
+       expected: > 29.616
+       actual:   68.673
+[PASS] G05-03 Drifting flag is set in a handbrake turn
+       expected: true
+       actual:   true
+[PASS] G05-04 Handbrake raises yaw authority
+       expected: > 0.403
+       actual:   0.489
+[PASS] G05-05 Drifting charges nitro
+       expected: >= 5.000
+       actual:   12.673
+[PASS] G05-06 Straight throttle does not charge nitro
+       expected: true
+       actual:   true
+[PASS] G05-07 Handbrake slows the car more than coasting
+       expected: < 100.594
+       actual:   78.717
+[PASS] G05-08 Nitro is capped at 100
+       expected: <= 100.001
+       actual:   100.000
+[PASS] G05-09 Stationary steering does not charge nitro
+       expected: < 0.001
+       actual:   0.000
+[PASS] G06-01 Nitro pushes past the normal 260 cap
+       expected: > 260.000
+       actual:   306.800
+[PASS] G06-02 Nitro is actually consumed
+       expected: > 1.000
+       actual:   16.500
+[PASS] G06-03 Without nitro the normal cap holds
+       expected: <= 260.500
+       actual:   255.298
+[PASS] G06-04 Nitro top speed is capped
+       expected: <= 307.500
+       actual:   306.800
+[PASS] G06-05 Empty nitro gives no boost and no drain
+       expected: true
+       actual:   true
+[PASS] G06-06 60 ticks of nitro drain about 22 units
+       expected: 22.000 +/- 1.500
+       actual:   22.000
+[PASS] G06-07 Nitro drains to exactly zero
+       expected: true
+       actual:   true
+[PASS] G06-08 Nitro requires throttle
+       expected: true
+       actual:   true
+[PASS] G06-09 Nitro increases acceleration
+       expected: > 142.638
+       actual:   157.936
+[PASS] G07-01 Road speed above kerb speed
+       expected: > 215.051
+       actual:   227.883
+[PASS] G07-02 Kerb speed above grass speed
+       expected: > 150.600
+       actual:   214.051
+[PASS] G07-03 Surface flags are correct
+       expected: true
+       actual:   true
+[PASS] G07-04 Off-track threshold is road plus kerb
+       expected: true
+       actual:   true
+[PASS] G07-05 Right wall clamps the car
+       expected: true
+       actual:   true
+[PASS] G07-06 Left wall clamps the car
+       expected: true
+       actual:   true
+[PASS] G07-07 A wall hit costs speed versus coasting
+       expected: < 120.776
+       actual:   0.237
+[PASS] G07-08 Grass speed cap is enforced
+       expected: <= 150.000
+       actual:   131.758
+[PASS] G07-09 Kerb speed cap is enforced
+       expected: 200.000..245.000
+       actual:   244.400
+[PASS] G07-10 Grass running never exceeds the wall
+       expected: <= 60.010
+       actual:   55.566
+[PASS] G08-01 Gate 0 counts when crossed on the road
+       expected: 1
+       actual:   1
+[PASS] G08-02 Gate 1 counts after gate 0
+       expected: 2
+       actual:   2
+[PASS] G08-03 Skipping a gate does not count out of order
+       expected: 0
+       actual:   0
+[PASS] G08-04 Gate crossed on grass does not count
+       expected: 0
+       actual:   0
+[PASS] G08-05 Gate crossed on the kerb still counts
+       expected: 1
+       actual:   1
+[PASS] G08-06 Initial start-line crossing starts the lap timer
+       expected: true
+       actual:   true
+[PASS] G08-07 All 18 gates then finish line completes a lap
+       expected: true
+       actual:   true
+[PASS] G08-08 Finish line with missing gates does not count a lap
+       expected: true
+       actual:   true
+[PASS] G08-09 Third valid lap finishes the race
+       expected: true
+       actual:   true
+[PASS] G08-10 Finish line crossed on grass does not finish
+       expected: true
+       actual:   true
+[PASS] G08-11 Sustained reversing sets wrong-way
+       expected: true
+       actual:   true
+[PASS] G08-12 Driving forward clears wrong-way
+       expected: true
+       actual:   true
+[PASS] G08-13 Gate 17 is the last checkpoint
+       expected: 18
+       actual:   18
+[PASS] G08-14 Gate sequence starts at gate 0
+       expected: 1
+       actual:   1
+[PASS] G09-01 Lap time is measured from the last start-line crossing
+       expected: 9.500..10.500
+       actual:   10.083
+[PASS] G09-02 First valid lap sets best lap
+       expected: 9.500..10.500
+       actual:   10.083
+[PASS] G09-03 Faster lap is recorded
+       expected: 7.500..8.500
+       actual:   8.083
+[PASS] G09-04 Faster lap updates best
+       expected: 7.500..8.500
+       actual:   8.083
+[PASS] G09-05 Slower lap is still recorded
+       expected: 11.500..12.500
+       actual:   12.083
+[PASS] G09-06 Slower lap does not replace best
+       expected: 7.500..8.500
+       actual:   8.083
+[PASS] G09-07 Race finishes on the third valid lap
+       expected: true
+       actual:   true
+[PASS] G09-08 Finish time equals race ticks
+       expected: 0.417 +/- 0.020
+       actual:   0.417
+[PASS] G09-09 AI-only race: all three AI finished and got places
+       expected: true
+       actual:   true
+[PASS] G09-10 AI-only race: finish times increase with place
+       expected: true
+       actual:   true
+[PASS] G09-11 AI lap and race times are plausible
+       expected: true
+       actual:   true
+[PASS] G09-12 Demo race: player finished
+       expected: true
+       actual:   true
+[PASS] G09-13 Demo race: player finish time matches race ticks
+       expected: 48.533 +/- 0.020
+       actual:   48.533
+[PASS] G10-01 Collision separates overlapping cars
+       expected: >= 16.900
+       actual:   17.000
+[PASS] G10-02 Both cars register the collision
+       expected: true
+       actual:   true
+[PASS] G10-03 Head-on approach is resolved without overlap
+       expected: true
+       actual:   true
+[PASS] G10-04 Finished cars no longer collide
+       expected: true
+       actual:   true
+[PASS] G10-05 Demo race never leaves non-finished cars overlapping
+       expected: true
+       actual:   true
+[PASS] G10-06 AI-only race never leaves non-finished cars overlapping
+       expected: true
+       actual:   true
+[PASS] G11-01 Profiles form an ordered three-tier ladder
+       expected: true
+       actual:   true
+[PASS] G11-02 Rookie look-ahead is 60
+       expected: 60
+       actual:   60
+[PASS] G11-03 Pro look-ahead is 90
+       expected: 90
+       actual:   90
+[PASS] G11-04 Ace look-ahead is 120
+       expected: 120
+       actual:   120
+[PASS] G11-05 AI-only race: Ace, Pro and Rookie all complete 3 laps
+       expected: true
+       actual:   true
+[PASS] G11-06 AI-only race: finishing order is Ace, Pro, Rookie
+       expected: true
+       actual:   true
+[PASS] G11-07 AI-only race: parked player is classified last
+       expected: true
+       actual:   true
+[PASS] G11-08 AI-only race: no NaN/Inf and valid positions
+       expected: true
+       actual:   true
+[PASS] G11-09 AI-only race: laps, gates and collision invariants hold
+       expected: true
+       actual:   true
+[PASS] G11-10 Demo race: scripted agent finishes on the podium
+       expected: true
+       actual:   true
+[PASS] G11-11 Demo race: scripted agent finishes second behind Ace
+       expected: 2
+       actual:   2
+[PASS] G11-12 Demo race: scripted agent used nitro
+       expected: > 10.000
+       actual:   168.667
+[PASS] G11-13 Demo race: Ace also used nitro
+       expected: > 10.000
+       actual:   162.800
+[PASS] G11-14 Demo race: no NaN and valid standings
+       expected: true
+       actual:   true
+[PASS] G11-15 Demo race: laps, gates and collision invariants hold
+       expected: true
+       actual:   true
+[PASS] G12-01 New simulation starts in Menu
+       expected: true
+       actual:   true
+[PASS] G12-02 StartRace enters Countdown at 180 ticks
+       expected: true
+       actual:   true
+[PASS] G12-03 Cars stay still during Countdown
+       expected: true
+       actual:   true
+[PASS] G12-04 Pause is ignored during Countdown
+       expected: true
+       actual:   true
+[PASS] G12-05 Countdown lasts exactly 180 ticks
+       expected: true
+       actual:   true
+[PASS] G12-06 Pause freezes race time and Step
+       expected: true
+       actual:   true
+[PASS] G12-07 Restart returns to Countdown and resets the timer
+       expected: true
+       actual:   true
+[PASS] G12-08 Restart returns the player to the grid
+       expected: 3662.839 +/- 0.200
+       actual:   3662.839
+[PASS] G12-09 ReturnToMenu resets to Menu
+       expected: true
+       actual:   true
+[PASS] G12-10 StartRace while Racing is ignored
+       expected: true
+       actual:   true
+[PASS] G12-11 Finished state freezes the race
+       expected: true
+       actual:   true
+[PASS] G12-12 ReturnToMenu works after finishing
+       expected: true
+       actual:   true
+[PASS] G13-01 Grid order is Ace, Pro, Rookie, player
+       expected: true
+       actual:   true
+[PASS] G13-02 Player starts on the last grid row
+       expected: 3662.839 +/- 0.200
+       actual:   3662.839
+[PASS] G13-03 A completed lap ranks ahead of all checkpoints
+       expected: true
+       actual:   true
+[PASS] G13-04 Among equal gate counts the closer car ranks ahead
+       expected: true
+       actual:   true
+[PASS] G13-05 Finished cars rank ahead of unfinished cars
+       expected: true
+       actual:   true
+[PASS] G13-06 Demo race standings are unique and valid
+       expected: true
+       actual:   true
+[PASS] G13-07 Demo race player finishes second
+       expected: 2
+       actual:   2
+[PASS] G13-08 AI-only race standings are unique and valid
+       expected: true
+       actual:   true
+[PASS] G14-01 Same input sequence produces the same state hash
+       expected: true
+       actual:   true
+[PASS] G14-02 Different input sequence produces a different hash
+       expected: true
+       actual:   true
+[PASS] G14-03 Golden scripted trace hash
+       expected: true
+       actual:   true
+[PASS] G14-04 Two full demo races produce the same hash
+       expected: true
+       actual:   true
+[PASS] G14-05 Golden demo race hash
+       expected: true
+       actual:   true
+[PASS] G14-06 Pausing for 30 ticks does not change the final state
+       expected: true
+       actual:   true
+[PASS] G14-07 Two live simulations diverge to the same hash
+       expected: true
+       actual:   true
+[PASS] G15-01 Extreme inputs stay finite
+       expected: true
+       actual:   true
+[PASS] G15-02 Extreme inputs are clamped
+       expected: true
+       actual:   true
+[PASS] G15-03 Demo race invariants
+       expected: true
+       actual:   true
+[PASS] G15-04 AI-only race invariants
+       expected: true
+       actual:   true
+[PASS] G15-05 Every centreline sample projects to itself
+       expected: max |lateral| <= 0.200 and max s error <= 1.500
+       actual:   max |lateral|=0.000 max s error=0.000
+[PASS] G15-06 60-second scripted soak stays inside all invariants
+       expected: true
+       actual:   true
+[PASS] G15-07 Lap times are non-negative in the demo race
+       expected: true
+       actual:   true
+[PASS] G15-08 Pause does not advance race ticks
+       expected: true
+       actual:   true
+[PASS] G15-09 Sixty paused steps change nothing
+       expected: true
+       actual:   true
+[PASS] G16-01 Map buffer has width*height pixels
+       expected: 589824
+       actual:   589824
+[PASS] G16-02 Track centre region is painted as road
+       expected: true
+       actual:   true
+[PASS] G16-03 Far outside the circuit stays background
+       expected: true
+       actual:   true
+[PASS] G16-04 Map contains road, kerb, wall and background pixels
+       expected: true
+       actual:   true
+[PASS] G16-05 Map contains 18 checkpoint gate pixels and a start line
+       expected: true
+       actual:   true
+[PASS] G16-06 Small map still renders completely
+       expected: 9216
+       actual:   9216
+[PASS] G16-07 Car sprite has width*height pixels
+       expected: 2048
+       actual:   2048
+[PASS] G16-08 Car body pixel has the requested colour
+       expected: true
+       actual:   true
+[PASS] G16-09 Tyre pixel is dark
+       expected: true
+       actual:   true
+[PASS] G16-10 Corner pixel is transparent
+       expected: true
+       actual:   true
+[PASS] G16-11 Car sprite covers a sensible fraction of its texture
+       expected: 400.000..1800.000
+       actual:   524.000
+SUMMARY total=165 passed=165 failed=0 elapsed_ms=139

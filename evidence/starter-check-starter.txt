@@ -1,0 +1,55 @@
+[PASS] S01 Track has 600 samples, 18 checkpoints and 3 laps
+       expected: count=600 gates=18 laps=3
+       actual:   count=600 gates=18 laps=3
+[PASS] S02 Map raster contains road, kerb, wall and background pixels
+       expected: all four colour classes > 0
+       actual:   road=9506 kerb=630 wall=396 background=65513
+[PASS] S03 A new simulation starts in Menu
+       expected: Menu
+       actual:   Menu
+[FAIL] S04 StartRace enters Countdown and 180 ticks later it is Racing
+       expected: ticks=180 state=Racing
+       actual:   ticks=400 state=Countdown
+[PASS] S05 Cars stay still during the countdown
+       expected: position delta = 0
+       actual:   0.000
+[FAIL] S06 Full throttle from rest for 2 s reaches more than 80 speed units
+       expected: speed > 80
+       actual:   0.000
+[FAIL] S07 Braking from speed 200 for 0.5 s slows below 150
+       expected: speed < 150
+       actual:   200.000
+[FAIL] S08 Reverse throttle from rest produces VLong < -20
+       expected: VLong < -20
+       actual:   0.000
+[FAIL] S09 Steering at speed changes heading by more than 0.05 rad
+       expected: |delta heading| > 0.05
+       actual:   0.000
+[FAIL] S10 Handbrake plus steering produces drift with |VLat| > 12
+       expected: Drifting=true and max |VLat| > 12
+       actual:   Drifting=False max|VLat|=0.000
+[FAIL] S11 Drifting charges the nitro tank above 0.5
+       expected: Nitro > 0.5
+       actual:   0.000
+[FAIL] S12 Nitro boost is faster than the same car without nitro
+       expected: boost speed > plain speed + 5
+       actual:   plain=200.000 boost=200.000
+[FAIL] S13 Crossing the finish line with all 18 gates counts a lap
+       expected: Lap=1
+       actual:   Lap=0
+[FAIL] S14 Pause freezes RaceTicks and Restart returns to Countdown at tick 0
+       expected: Paused with frozen clock; after Restart Countdown/0
+       actual:   frozen=False restarted=True
+[FAIL] S15 A car placed beyond the wall is clamped to |Lateral| <= 60.05
+       expected: |Lateral| <= 60.05
+       actual:   70.000
+[FAIL] S16 Overlapping cars are separated to at least 16.9 units
+       expected: distance >= 16.9
+       actual:   5.000
+[FAIL] S17 All three AI cars finish 3 laps in a headless race
+       expected: all AI Finished=true within 180 s
+       actual:   allAiDone=False
+[FAIL] S18 Two identical scripted runs produce the same non-zero state hash
+       expected: h1 == h2 and h1 != 0
+       actual:   h1=0 h2=0
+SUMMARY total=18 passed=4 failed=14

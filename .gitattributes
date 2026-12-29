@@ -1,0 +1,8 @@
+# Keep exact bytes so MANIFEST.sha256 verifies after a clone on any platform.
+# (This is a Windows-targeted package with mixed LF/CRLF evidence logs; Git must not
+# rewrite line endings or the checksum manifest would not match the checkout.)
+* -text
+*.exe binary
+*.png binary
+*.dll binary
+*.pdb binary

@@ -1,0 +1,23 @@
+NIGHTBAY REDLINE - Unity API static compile check
+Project: reference
+Target Unity: 2021.3.33f1 (reference assemblies supplied by the caller; not distributed)
+Compiler: Microsoft (R) Visual C# Compiler version 14.8.10001.0
+Reference DLLs: 66 (<caller-supplied Unity 2021.3.33 assemblies; location not recorded>)
+Source files: 13
+  Assets\Scripts\Core\AiController.cs
+  Assets\Scripts\Core\Car.cs
+  Assets\Scripts\Core\CarPhysics.cs
+  Assets\Scripts\Core\MapRaster.cs
+  Assets\Scripts\Core\MathUtil.cs
+  Assets\Scripts\Core\RaceSim.cs
+  Assets\Scripts\Core\RaceTypes.cs
+  Assets\Scripts\Core\Rgba.cs
+  Assets\Scripts\Core\SpriteRaster.cs
+  Assets\Scripts\Core\Track.cs
+  Assets\Scripts\Core\Vec2.cs
+  Assets\Scripts\Unity\ApexDriftApp.cs
+  Assets\Scripts\Unity\ApexDriftBoot.cs
+ExitCode: 0
+ElapsedMs: 807
+OutputProduced: True (35840 bytes, temporary and removed)
+CompilerOutput:

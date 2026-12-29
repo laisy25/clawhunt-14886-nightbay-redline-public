@@ -1,0 +1,14 @@
+NIGHTBAY REDLINE - headless scripted agent playtest
+run_id=NB-AGENT-FINAL-14886
+seed=0 (no RNG in the core; seed is recorded for format compatibility)
+policy=DEMO lookahead=120.000 via RaceSim.PlayerInput
+sim_ticks=2912 sim_seconds=48.533 wall_ms=27 trace_rows=99
+player finished=True laps=3 place=2 finish=48.533 best=15.717 nitroUsed=168.667 wallHits=0 carHits=0
+ai ACE finished=True laps=3 place=1 gates=0 wallHits=0 carHits=0
+ai PRO finished=False laps=2 place=0 gates=16 wallHits=0 carHits=0
+ai ROOKIE finished=False laps=2 place=0 gates=12 wallHits=0 carHits=0
+checks threeLaps=True podium=True usedNitro=True cleanWall=True finite=True positions=True aiPlausible=True
+state_hash=5286787766758722913
+wrote evidence\agent-playtest.json
+wrote evidence\agent-playtest-trace.csv
+AGENT_PLAYTEST PASS
